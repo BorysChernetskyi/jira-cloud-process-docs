@@ -117,12 +117,12 @@ footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-
 </details>
 <a href="common-standards.html" aria-current="page"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Common Standards</a>
 </nav>
-<nav class="toc" aria-label="Page contents"><div class="cap">On this page</div><a href="#access"><span>01</span>Roles and Access</a><a href="#transitions"><span>02</span>Standard Transitions</a><a href="#screen-schemes"><span>03</span>Screen Schemes</a><a href="#screens"><span>04</span>Shared Screens</a><a href="#sla"><span>05</span>Hours and Notifications</a><a href="#schedule"><span>06</span>Observation Calendar</a><a href="#changes"><span>07</span>Change Register</a></nav>
+<nav class="toc" aria-label="Page contents"><div class="cap">On this page</div><a href="#access"><span>01</span>Roles and Access</a><a href="#transitions"><span>02</span>Standard Transitions</a><a href="#resolution"><span>03</span>Resolution and Reopen</a><a href="#screen-schemes"><span>04</span>Screen Schemes</a><div class="quick"><a href="#default-fields">Default fields</a></div><a href="#screens"><span>05</span>Shared Screens</a><a href="#sla"><span>06</span>Hours and Notifications</a><a href="#schedule"><span>07</span>Observation Calendar</a><a href="#changes"><span>08</span>Change Register</a></nav>
 </aside>
 <div class="wrap"><main>
 <nav aria-label="Breadcrumbs" class="crumb">Shared Documentation<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>Common Standards<span class="mode">Sample documentation · Fictional data</span></nav>
 <h1>Common Standards</h1>
-<p class="sub">Shared configuration for <a href="index.html">Open Observatory</a> · Version 1.2</p><p class="lead">These rules apply across all three issue types. Each workflow links to the shared action or screen it uses and records any exceptions on its own page.</p>
+<p class="sub">Shared configuration for <a href="index.html">Open Observatory</a> · Version 1.3</p><p class="lead">These rules apply across all three issue types. Each workflow links to the shared action or screen it uses and records any exceptions on its own page.</p>
 <section id="access">
 <h2>Roles and Access</h2>
 <div class="scroll " tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">Responsibilities</th><th scope="col">Access boundaries</th></tr></thead><tbody>
@@ -139,10 +139,30 @@ footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-
 <tr id="cs01"><th scope="row">CS-01 · Accept</th><td>The request is in the queue. The Coordinator can assign work.</td><td>Take ownership, send the first public reply and check that all required information is present.</td></tr>
 <tr id="cs02"><th scope="row">CS-02 · Request Details</th><td>The Requester needs to clarify something.</td><td>Keep the current assignee. Use <a href="#ask">Ask Requester</a> to send a public question without disclosing internal notes.</td></tr>
 <tr id="cs03"><th scope="row">CS-03 · Resume Review</th><td>The Requester has replied on the portal.</td><td>The Coordinator reviews the reply and resumes work. A comment alone leaves the status unchanged.</td></tr>
-<tr id="cs04"><th scope="row">CS-04 · Decline</th><td>The Coordinator has a reason to decline the request.</td><td>Explain the reason to the Requester. Set Resolution to Declined. Release only the temporary hold. For a Curator rejection, the Coordinator follows up after the approval decision.</td></tr>
-<tr id="cs05"><th scope="row">CS-05 · Complete</th><td>The assignee has verified the outcome.</td><td>Set Resolution to Done. Reply publicly to a portal request or add an internal note on a setup subtask.</td></tr>
+<tr id="cs04"><th scope="row">CS-04 · Decline</th><td>A Coordinator or Shift Lead declines a request, or the Curator rejects an approval.</td><td>The <a href="#resolution-auto">post function</a> sets Resolution to <strong>Declined</strong> on both Decline and Reject. Use <a href="#decline">Decline Request</a> for a manual decline. Reject has no screen. The Coordinator explains the decision and releases any temporary hold.</td></tr>
+<tr id="cs05"><th scope="row">CS-05 · Complete</th><td>The assignee has verified the outcome.</td><td>For a booking or time change, select <strong>Done</strong> on <a href="#finish">Work Summary</a> and reply publicly. For setup, use <a href="preparation.html#screen-ready">Confirm Readiness</a> and add an internal note. A post function sets Resolution to <strong>Done</strong> on the subtask.</td></tr>
 <tr id="cs06"><th scope="row">CS-06 · Reassign</th><td>The new assignee has access to the work item.</td><td>Change Assignee, record the reason internally and notify the new assignee. Preserve the status and deadline.</td></tr>
-</tbody></table></div><p>Resolution stays empty until the work item reaches a final status. These workflows do not support reopening. Link any follow-up request to its predecessor.</p>
+<tr id="cs07"><th scope="row">CS-07 · Reopen</th><td>A Shift Lead reconsiders a decline or a Senior Technician requests a new check. See the process for eligibility.</td><td>Record the reason on <a href="#reopen">Reopen Reason</a>. A <a href="#resolution-clear">post function clears Resolution</a> as work resumes. For a visitor request, the Shift Lead confirms the assigned Coordinator or assigns one if the request has no owner. Keep the original decision in the history.</td></tr>
+</tbody></table></div>
+</section>
+<section id="resolution">
+<h2>Resolution and Reopen</h2>
+<p><strong>Status</strong> tells the team where the work stands. <strong>Resolution</strong> records why it ended. A Confirmed booking still needs a session, so its Resolution stays empty. A Ready subtask has finished its work, so its Resolution is Done.</p>
+<div class="scroll" tabindex="0"><table aria-label="Resolution rules by transition"><thead><tr><th scope="col">Transition</th><th scope="col">Screen and validator</th><th scope="col">Workflow action</th><th scope="col">Expected result</th></tr></thead><tbody>
+<tr id="resolution-auto"><th scope="row">Close with a fixed outcome</th><td>Omit Resolution. The screen may collect other details. A Curator’s <a href="booking.html#reject">Reject</a> runs without a screen.</td><td>Post function · <strong>Update a work item field</strong> → Resolution. Set the value on each incoming transition.</td><td>Decline and Reject set <strong>Declined</strong>. <a href="preparation.html#complete">Complete</a> on Equipment Setup sets <strong>Done</strong>.</td></tr>
+<tr id="resolution-manual"><th scope="row">Close with a user selection</th><td>Show <a href="#row-finish-resolution">Work Summary</a>. Add a <strong>Field Required</strong> validator for Resolution to each Complete transition.</td><td>Save the submitted value. A post function must never overwrite that choice. If the value is missing, block the transition before any closing actions run.</td><td>The Coordinator selects <strong>Done</strong> for a <a href="booking.html#complete">completed session</a> or a <a href="reschedule.html#complete">verified time change</a>.</td></tr>
+<tr id="resolution-clear"><th scope="row">Reopen finished work</th><td>Ask for a reason. Keep Resolution off the screen.</td><td>Post function · <strong>Update a work item field</strong> → Resolution → <strong>None</strong> (clear). Apply it to every route back to active work, including any global transition that can reopen a work item.</td><td>Resolution is empty on the reopened <a href="booking.html#reopen">booking</a>, <a href="reschedule.html#reopen">time change</a> or <a href="preparation.html#reopen">subtask</a>. The next closure sets it again.</td></tr>
+<tr><th scope="row">Continue active work</th><td>Use the screen listed in the workflow, if any.</td><td>Leave Resolution empty during creation, reassignment, Resume Review, Restore and Resume Check.</td><td>Returning to review after a failed update is part of the same open request.</td></tr>
+</tbody></table></div>
+<p>Check every route into <strong>Resolved</strong> or any other final status, including a rejection or an automated decision. Choose one closing method per route. In the Cloud workflow editor, use <strong>Request input</strong> to display a screen, <strong>Validate details</strong> for the validator and <strong>Perform action</strong> for a post function.</p>
+<p class="case"><strong>Empty means unresolved.</strong> Never create a resolution named “Unresolved” or “None”. Either would count as a stored value. Keep Resolution off Create, Edit, portal forms and all reopening screens.</p>
+<h3 id="resolution-check">Check for inconsistent work items</h3>
+<p>In this example every final status belongs to the Done category. Run this JQL after testing each route. Expect zero results. For a match, inspect the last transition and its rules before correcting the work item.</p>
+<code class="query">project = SKYDEMO AND (
+  (statusCategory = Done AND resolution IS EMPTY)
+  OR (statusCategory != Done AND resolution IS NOT EMPTY)
+)</code>
+<p class="hint">Atlassian Cloud references · <a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-resolutions-in-a-jira-workflow/">Resolution on closure</a> · <a href="https://support.atlassian.com/jira-cloud-administration/docs/edit-an-issue-workflow/">Workflow rules</a> · <a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-advanced-issue-workflows/">Set and clear post functions</a> · <a href="https://support.atlassian.com/jira/kb/best-practices-on-using-the-resolution-field-in-jira-cloud/">Resolution checks</a></p>
 </section>
 <section id="screen-schemes">
 <h2>Screen Schemes</h2>
@@ -150,7 +170,19 @@ footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-
 <tr><th scope="row">Telescope Booking Screen Scheme</th><td><a href="booking.html#screen-create">Create Screen</a></td><td><a href="booking.html#screen-edit">Edit Screen</a></td><td><a href="booking.html#screen-view">View Screen</a></td></tr>
 <tr><th scope="row">Session Rescheduling Screen Scheme</th><td><a href="reschedule.html#screen-create">Create Screen</a></td><td><a href="reschedule.html#screen-edit">Edit Screen</a></td><td><a href="reschedule.html#screen-view">View Screen</a></td></tr>
 <tr><th scope="row">Equipment Setup Screen Scheme</th><td><a href="preparation.html#screen-create">Create Screen</a></td><td><a href="preparation.html#screen-edit">Edit Screen</a></td><td><a href="preparation.html#screen-view">View Screen</a></td></tr>
-</tbody></table></div><p>Each tab groups fields in the order shown. Create lists the initial values for new work. Edit shows who updates each field and which values are maintained by automation. View shows a sample of the stored data. The first tab supplies the main fields. Additional tabs appear in the description area of the Jira Cloud work item. The agent layout also affects placement.</p><p>A request type controls the questions visitors see on the portal. A workflow transition can open a dedicated screen. The project documents those forms and screens separately from the three operation screens.</p><p class="hint">Atlassian Cloud references · <a href="https://support.atlassian.com/jira-cloud-administration/docs/manage-screen-schemes/">Screen schemes</a> · <a href="https://support.atlassian.com/jira-service-management-cloud/docs/add-edit-or-remove-field-tabs-from-an-issue-type/">Field tabs in Jira Service Management</a></p>
+</tbody></table></div><p>Each tab groups fields in the order shown. Create lists the initial values for new work. Edit shows who updates each field and which values are maintained by automation. View shows a sample of the stored data. The agent layout also affects placement, including the tabs in the description area.</p><p>A request type controls the questions visitors see on the portal. A workflow transition can open a dedicated screen. The project documents those forms and screens separately from the three operation screens.</p><h3 id="default-fields">Default fields by operation</h3>
+<p>These are the defaults chosen for Open Observatory. Each screen lists the actual fields in tab order. The first tab contains the core Jira fields. The remaining tabs hold the process details. Agent permissions still apply. The selected project and issue type determine the screen scheme.</p>
+<div class="scroll" tabindex="0"><table aria-label="Default fields on the three operation screens"><thead><tr><th scope="col">Field</th><th scope="col">Create</th><th scope="col">Edit</th><th scope="col">View</th></tr></thead><tbody>
+<tr><th scope="row">Summary</th><td>Required. A2 supplies the setup title.</td><td>Keep a short title.</td><td>Work item title</td></tr>
+<tr><th scope="row">Description</th><td>Optional context or setup instructions</td><td>Update the working details.</td><td>Latest description</td></tr>
+<tr><th scope="row">Reporter</th><td>Visitor for a request or the A2 actor for setup</td><td>Correct a visitor only after verification. Omitted on the setup Edit screen.</td><td>Original requester or rule actor</td></tr>
+<tr><th scope="row">Assignee</th><td>Unassigned</td><td>Coordinator or Technician on duty</td><td>Current owner</td></tr>
+<tr><th scope="row">Priority</th><td>Medium</td><td>Adjust when the session is at risk.</td><td>Current priority</td></tr>
+<tr><th scope="row">Attachment</th><td>Optional</td><td>Add supporting files with the appropriate visibility.</td><td>Files available to the viewer</td></tr>
+<tr><th scope="row">Request Type / Parent</th><td>Choose a request type for a visitor. A2 supplies Parent for a subtask.</td><td>Outside the normal edit flow</td><td>Portal request type or parent booking</td></tr>
+<tr><th scope="row">Status / <a href="#resolution">Resolution</a></th><td>Outside the form. Start with an empty Resolution.</td><td>Outside the form. Use a workflow transition.</td><td>Read-only workflow values. The layout controls their placement.</td></tr>
+</tbody></table></div>
+<p class="hint">Atlassian Cloud references · <a href="https://support.atlassian.com/jira-service-management-cloud/docs/configure-the-request-form-and-agent-view-for-a-request-type/">Request forms and agent views</a> · <a href="https://support.atlassian.com/jira-cloud-administration/docs/manage-screen-schemes/">Screen schemes</a> · <a href="https://support.atlassian.com/jira-service-management-cloud/docs/add-edit-or-remove-field-tabs-from-an-issue-type/">Field tabs in Jira Service Management</a></p>
 </section>
 <section id="screens">
 <h2>Shared Transition Screens</h2>
@@ -168,7 +200,7 @@ footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-
 <div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="decline"><table aria-labelledby="decline">
 <thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
 <tbody>
-<tr id="row-decline-comment"><th scope="rowgroup" rowspan="1">Decision</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Give the requester a clear reason. The workflow sets the resolution to Declined.</td></tr>
+<tr id="row-decline-comment"><th scope="rowgroup" rowspan="1">Decision</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Give the requester a clear reason. A <a href="#resolution-auto">post function</a> sets Resolution to Declined.</td></tr>
 </tbody>
 </table></div></div><div class="screen-entry transition" data-screen="finish">
 <h3 id="finish"><span class="type-tag">Transition</span> Work Summary</h3>
@@ -176,7 +208,16 @@ footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-
 <div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="finish"><table aria-labelledby="finish">
 <thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
 <tbody>
-<tr id="row-finish-comment"><th scope="rowgroup" rowspan="1">Result</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Summarize the result in a public reply. The workflow sets the resolution to Done.</td></tr>
+<tr id="row-finish-resolution"><th scope="rowgroup" rowspan="2">Result</th><td class="num">1</td><th scope="row" class="field">Resolution</th><td>Required</td><td>Site default</td><td>Check the selection and choose Done for successful work. The <a href="#resolution-manual">Field Required validator</a> blocks a missing value.</td></tr>
+<tr id="row-finish-comment"><td class="num">2</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Confirm the outcome in a public reply. A comment alone cannot close the request.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry transition" data-screen="reopen">
+<h3 id="reopen"><span class="type-tag">Transition</span> Reopen Reason</h3>
+<p class="hint">Used by <a href="#cs07">Reopen</a> on all three issue types. The workflow clears Resolution after the transition succeeds.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="reopen"><table aria-labelledby="reopen">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-reopen-comment"><th scope="rowgroup" rowspan="1">Review</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Record the reason and the next check in an internal note. The Field Required validator blocks an empty comment.</td></tr>
 </tbody>
 </table></div></div><div class="screen-entry transition" data-screen="assign">
 <h3 id="assign"><span class="type-tag">Transition</span> Change Assignee</h3>
@@ -206,7 +247,7 @@ footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-
 <div class="scroll info" tabindex="0"><table><thead><tr><th scope="col">Property</th><th scope="col">Details</th></tr></thead><tbody>
 <tr><th scope="row">Source of truth</th><td>One Coordinator per shift manages the Observation Calendar and reconciles it with Jira. Session Start on the booking stores the confirmed time.</td></tr>
 <tr><th scope="row">Availability</th><td>Before confirming a reservation, check the start time in UTC, the full duration and any conflicting sessions. Hold the slot while awaiting approval.</td></tr>
-<tr><th scope="row">Rescheduling</th><td>Hold both slots until the booking and setup subtask show the same new time. Release the original slot only after verification.</td></tr>
+<tr><th scope="row">Rescheduling</th><td>Hold both slots while comparing the new time on the booking and setup subtask. Release the original slot only after <a href="reschedule.html#complete">Complete</a> succeeds. If the validator blocks closure, keep both holds.</td></tr>
 <tr><th scope="row">Calendar outage</th><td>Keep the request in review and inform the Shift Lead. Wait for calendar access before confirming a new reservation.</td></tr>
 </tbody></table></div>
 </section>
