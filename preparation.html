@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Equipment Setup · Open Observatory</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}
+:root{--ink:#172b4d;--muted:#52647e;--accent:#0c5ad6;--line:#d8dfe8;--soft:#f5f7fa;--side:268px;--g:clamp(28px,3.8vw,72px);color-scheme:light}
+body{margin:0;background:#fff;color:#243754;font:15px/1.53 "Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong,b,summary{color:var(--ink)}h1,h2,h3{font-weight:655;letter-spacing:-.025em;line-height:1.24}
+h1{font-size:clamp(29px,2.6vw,39px);margin:8px 0 7px}h2{font-size:23px;margin:34px 0 12px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:23px 0 10px}p{margin:10px 0 13px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:2px solid #347ef1;outline-offset:3px}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:-4px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#f7f8fa;border-right:1px solid #e1e5eb;overflow:auto;padding:23px 15px}
+.brand{font-size:15px;font-weight:650;display:flex;align-items:center;gap:11px;padding:0 7px;line-height:1.35;color:var(--ink)}.brand:hover,.tree a:hover,.toc a:hover{text-decoration:none}
+.logo{display:grid;place-items:center;flex:none;width:36px;height:36px;background:#1f61c7;color:white;border-radius:8px}.logo .ic{width:24px;height:24px}
+.brand small{margin-top:1px;font-weight:400}.cap{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:650;color:#5a6980;margin:29px 9px 10px}
+.tree a,.toc a{display:flex;align-items:center;gap:9px;min-height:36px;line-height:1.4;padding:8px 9px;color:#3c4d68;font-size:13.6px;border-radius:5px}
+.tree a:hover,.toc a:hover{background:#e8ecf1}.tree a[aria-current]{background:#e0edff;color:#064fbf;font-weight:620}.tree a[aria-current] .ic{color:#0c5ad6}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.tree summary{display:flex;align-items:center}.tree summary:before{content:'›';font:22px/1 Arial;display:block;width:19px;text-align:center;color:#455776}
+.tree details[open] summary:before{transform:rotate(90deg)}.tree summary a{flex:1;font-weight:600}
+.children{border-left:1px solid #cbd4df;margin:2px 0 9px 18px;padding-left:9px}.children a{margin:3px 0}.children .ic{width:16px}
+.toc{border-top:1px solid var(--line);margin-top:21px;padding-top:1px}.toc .cap{margin-top:17px}
+.toc a{min-height:30px;font-size:13.3px;padding:6px 9px}.toc span{color:#70829e;width:18px;font-size:12px}
+.wrap{margin-left:var(--side)}main{max-width:1450px;padding:26px var(--g) 45px;margin:auto}.home{max-width:1170px}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13.5px;border-bottom:1px solid #e8ebf0;padding-bottom:19px;margin-bottom:26px}
+.crumb .ic{width:14px;height:14px}.crumb .mode{margin-left:auto;color:#5f6e86;font-size:12.5px}
+.sub{font-size:13.5px;color:var(--muted);margin:0 0 22px}.lead{font-size:16px;max-width:940px;line-height:1.62}.home .lead{max-width:790px}
+.scroll{overflow:auto;margin:13px 0 19px;border:1px solid #cfd7e2;border-radius:5px}
+table{width:100%;border-spacing:0;border-collapse:separate;text-align:left;font-size:14px;line-height:1.47}
+th,td{font-weight:400;padding:10px 12px;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:break-word}
+thead th{background:#f0f3f7;font-size:13px;color:#344665;font-weight:640}
+table tr>*:last-child{border-right:none}table tbody:last-child tr:last-child>*{border-bottom:none}
+tbody th{font-weight:600;color:var(--ink)}tbody tr:hover>td,tbody tr:hover>th[scope=row]{background:#f8fbff}
+tbody tr:target>*{background:#fff5cb!important}small,.hint{display:block;color:var(--muted);font-size:12.8px;font-weight:400;line-height:1.5}small{margin-top:3px}
+.info th{width:23%}.info tr td{width:77%}.info tbody th{background:#f6f8fb}
+.catalog th:first-child{width:29%}.catalog th:nth-child(3){width:21%}.catalog td,.catalog tbody th{padding:14px 15px}.catalog tbody th a{display:flex;gap:9px;align-items:baseline;font-size:15px}
+.catalog tbody .ic{align-self:flex-start;margin-top:3px}
+.home h2{border:0;padding:0;font-size:21px;margin:27px 0 11px}.home .info thead{display:none}.home .info tbody th{width:24%}.home .info tbody td{width:auto}
+.state{display:inline;padding:2px 4px;background:#e8eef9;color:#214e97;font-size:12.5px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.65}
+.wf table,.fields table{table-layout:fixed;font-size:13.3px;min-width:880px}.wf th,.wf td,.fields th,.fields td{padding:10px}
+.wf thead th:nth-child(1){width:13%}.wf thead th:nth-child(2){width:13%}.wf thead th:nth-child(3){width:13.5%}.wf thead th:nth-child(4){width:8%}.wf thead th:nth-child(5){width:21%}.wf thead th:nth-child(6){width:12.5%}.wf thead th:nth-child(7){width:19%}
+.wf th[scope=rowgroup]{background:#f6f8fc;vertical-align:middle;border-bottom:1px solid #acbcd1}.wf tbody:last-child th[scope=rowgroup]{border-bottom:none}
+.wf tbody:not(:last-child) tr:last-child td{border-bottom:1px solid #acbcd1}.wf td:nth-last-child(5){font-weight:600;color:#1b355e}
+.fields th:nth-child(1){width:15%}.fields th:nth-child(2){width:17%}.fields th:nth-child(3){width:12%}.fields th:nth-child(4){width:15%}.fields th:nth-child(5),.fields th:nth-child(6),.fields th:nth-child(7){width:6.5%}
+.fields tr>*:nth-child(n+5):nth-child(-n+7){text-align:center;padding-left:3px;padding-right:3px}
+.fields td:nth-child(n+5):nth-child(-n+7){font-weight:600;color:#215598}.roles th:first-child{width:16%}.roles th:nth-child(2){width:19%}.roles th:nth-child(3){width:21%}.roles th:nth-child(4){width:17%}
+code{font:13px/1.6 Consolas,monospace;color:#2d4669;background:#f1f3f7;padding:2px 4px;overflow-wrap:anywhere}
+.query{display:block;padding:11px 15px;border-radius:4px;border-left:3px solid #5b86ce;white-space:pre-wrap}
+section[id]:target>h2,h3:target{color:#064fbf}section[id],tr[id],h3[id]{scroll-margin-top:12px}
+footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-size:13.5px;padding-top:17px;border-top:1px solid var(--line)}
+.case{background:#f1f6fe;border-left:3px solid #4f87dd;padding:12px 15px;margin:15px 0;font-size:14px}
+@media(max-width:1210px){:root{--g:23px;--side:248px}aside{padding:18px 10px}.tree a{font-size:13px}.wf th,.wf td,.fields th,.fields td{padding:8px}.wf table,.fields table{font-size:13px}th,td{padding:9px 10px}}
+@media(max-width:1140px) and (min-width:951px){:root{--side:227px;--g:18px}.wf table,.fields table{min-width:820px}.children{padding-left:6px;margin-left:10px}.tree a{gap:6px}}
+@media(max-width:950px){:root{--side:0px;--g:22px}aside{position:static;width:auto;display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}.tree{display:flex;align-items:center;flex:1;justify-content:space-between;gap:10px}.tree .cap,.toc,.brand span:not(.logo){display:none}.tree details[open]{flex:1}.tree details[open] .children{display:flex;flex-wrap:wrap;margin:0 0 0 17px;border:0;padding:0}.children a{margin:0;padding:5px 8px;font-size:12px}.tree summary a{flex:0 1 auto}.crumb .mode{display:none}.crumb{margin-bottom:16px;padding-bottom:13px}main{padding-top:17px}.wf table,.fields table{min-width:860px}.scroll table{min-width:680px}.scroll.wf table,.scroll.fields table{min-width:870px}.scroll.info table,.scroll.catalog table{min-width:0}}
+@media(max-width:640px){:root{--g:16px}aside{align-items:flex-start;padding:12px 10px;gap:0}.brand{margin-top:5px;padding:0 3px}.logo{width:28px;height:28px}.logo .ic{width:18px;height:18px}.tree{display:block}.tree .children a{width:100%;min-height:30px}.tree>a{padding:5px 8px 5px 24px}.tree summary a{padding:6px 8px}.crumb{font-size:12px}.sub{font-size:12.5px}.lead{font-size:15px}h1{font-size:27px}h2{font-size:21px}table{font-size:13px}th,td{padding:8px}.home .info tbody th,.info th{width:32%}.info tr td{width:68%}.catalog table,.catalog tbody,.catalog tr,.catalog tbody th,.catalog td{display:block;width:100%!important}.catalog thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}.catalog tr>*{border:0;padding:4px 12px!important}.catalog tr{padding:8px 0;border-bottom:1px solid var(--line)}.catalog tr:last-child{border:0}.catalog td:before{content:attr(data-head);font-weight:600;display:block;color:var(--muted);font-size:12px}.catalog td:nth-child(2):before{content:''}footer{flex-wrap:wrap}}
+@media print{@page{size:A4 landscape;margin:12mm}aside,.crumb,footer{display:none}.wrap,main{margin:0!important;padding:0!important;max-width:none!important}.scroll{border-radius:0;overflow:visible}.scroll table{min-width:0!important;width:100%}.scroll table th,.scroll table td,.state,small{font-size:9pt;padding:5px}h1,h2,h3,thead{break-after:avoid}tr,.wf tbody{break-inside:avoid}a{color:#164887}*{print-color-adjust:exact}}
+
+.brand small{font-size:11.5px}
+.toc a{padding:5px 9px}
+.toc .quick{display:flex;gap:12px;padding:1px 5px 7px 36px}
+.toc .quick a{padding:0;min-height:20px;font-size:12.5px;color:#0c5ad6}
+.toc .quick a:hover{text-decoration:underline;background:transparent}
+.tabsOnScreen{margin:12px 0 25px}
+.tabsOnScreen table{width:100%;table-layout:fixed;min-width:685px}
+.tabsOnScreen th,.tabsOnScreen td{padding:10px 12px}
+.tabsOnScreen thead tr>*:first-child{width:16%}
+.tabsOnScreen thead tr>*:nth-child(2){width:6%}
+.tabsOnScreen thead tr>*:nth-child(3){width:20%}
+.tabsOnScreen thead tr>*:nth-child(4){width:14%}
+.tabsOnScreen thead tr>*:nth-child(5){width:16%}
+.tabsOnScreen.view thead tr>*:nth-child(4){width:22%}
+.tabsOnScreen.view thead tr>*:nth-child(5){width:36%}
+.tabsOnScreen th[scope="rowgroup"]{vertical-align:middle;background:#f1f5fc;color:#204d8e}
+.tabsOnScreen tbody+tbody tr:first-child>*{border-top:1px solid #afbed5}
+.tabsOnScreen .num{text-align:center;color:#5e728e;font-size:13px;font-variant-numeric:tabular-nums}
+.tabsOnScreen .field{font-weight:600}
+.tabsOnScreen .field a{color:#1a4c99}
+.tabsOnScreen .empty{color:var(--muted)}
+
+.screen-entry{margin:26px 0}
+.screen-entry>h3{margin:0 0 5px;line-height:1.35;scroll-margin-top:14px}
+.screen-entry>.hint{font-size:13.5px;margin:6px 0 9px}
+.screen-links,.overview-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;margin:12px 0 20px}
+.screen-links a{text-decoration:underline;text-underline-offset:3px}
+.topline{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.type-tag{display:inline-block;background:#e8effc;color:#194e99;padding:2px 7px;font-size:12px;line-height:1.48;border-radius:4px;letter-spacing:0;font-weight:600}
+.transition .type-tag{background:#f0ecfc;color:#59428e}
+.formpage .type-tag{background:#e2f5ee;color:#14614f}
+#screens h3.subheading{margin-top:32px;font-size:20px;letter-spacing:-.02em}
+#screens .screen-entry+.screen-entry,#screens .subheading+.screen-entry{margin-top:28px}
+.fields td:nth-child(n+5):nth-child(-n+7) a{display:block;text-align:center}
+.wf th[scope=rowgroup]{overflow-wrap:normal}
+.wf table,.fields table{overflow-wrap:anywhere}
+.history table,.tests table{min-width:720px}
+.wf table th,.wf table td,.fields th,.fields td{word-break:normal}
+.wf table thead th:nth-child(4){width:8%}.wf table thead th:nth-child(6){width:13%}
+.wf table thead th:nth-child(3){width:13%}
+.roles table th:first-child{width:15%}
+@media(min-width:1450px){.wf table,.fields table{font-size:14px}.tabsOnScreen td,.tabsOnScreen th{padding:11px 14px}}
+@media(max-width:1210px){.tabsOnScreen th,.tabsOnScreen td{padding:8px 9px}}
+@media(max-width:950px){.tabsOnScreen table{min-width:700px}.crumb .mode{display:none}.brand small{font-size:11px}}
+@media(max-width:640px){.scroll.tabsOnScreen th[scope=rowgroup]{position:sticky;left:0;z-index:1}.tabsOnScreen table{min-width:705px}.tabsOnScreen thead th:first-child{position:sticky;left:0;z-index:2}}
+@media print{.screen-entry h3{break-after:avoid}.tabsOnScreen,.tabsOnScreen tbody{break-inside:avoid}.tabsOnScreen{overflow:visible}.tabsOnScreen table{min-width:0!important}.screen-links,.toc{display:none}}
+</style></head>
+<body id="top">
+<aside>
+<a class="brand" href="index.html"><span class="logo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 10 13-7 3 6-13 6zM3 14l-2 1m11-2v3m-5 6 5-7 5 7M16 4l3 6"/></svg></span><span>Project Guide<small>Jira Service Management Cloud</small></span></a>
+<nav class="tree" aria-label="Page tree">
+<div class="cap">Pages</div>
+<details open><summary title="Expand or collapse issue types"><a href="index.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>Open Observatory</a></summary>
+<div class="children"><a href="booking.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8m-8 4h6"/></svg>Telescope Booking</a>
+<a href="reschedule.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8m-8 4h6"/></svg>Session Rescheduling</a>
+<a href="preparation.html" aria-current="page"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8m-8 4h6"/></svg>Equipment Setup</a></div>
+</details>
+<a href="common-standards.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Common Standards</a>
+</nav>
+<nav class="toc" aria-label="Page contents"><div class="cap">On this page</div><a href="#roles"><span>01</span>People and Roles</a><a href="#fields"><span>02</span>Custom Fields</a><a href="#workflow"><span>03</span>Workflow</a><a href="#screens"><span>04</span>Screens</a><div class="quick"><a href="#screen-create">Create</a><a href="#screen-edit">Edit</a><a href="#screen-view">View</a></div><a href="#automation"><span>05</span>Automation</a><a href="#links"><span>06</span>Integrations and Links</a><a href="#service"><span>07</span>Queues and SLAs</a><a href="#tests"><span>08</span>Test Scenarios</a><a href="#changes"><span>09</span>Change History</a></nav>
+</aside>
+<div class="wrap"><main>
+<nav aria-label="Breadcrumbs" class="crumb"><a href="index.html">Open Observatory</a><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>Equipment Setup<span class="mode">Sample documentation · Fictional data</span></nav>
+<h1>Equipment Setup</h1>
+<p class="sub">Issue type · Internal subtask · 22 June 2026</p>
+<p class="lead">This internal subtask records who checks the telescope, when it needs to be ready and how the team handles faults.</p><div class="scroll info" tabindex="0"><table><thead><tr><th scope="col">Property</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row">Process owner</th><td>Marko Veres · Senior Technician</td></tr>
+<tr><th scope="row">Responsibilities</th><td>The Coordinator assigns the Technician on duty. The Technician checks the telescope. The Senior Technician handles escalations and authorizes work to resume.</td></tr>
+<tr><th scope="row">How the work item starts</th><td>Once the <a href="booking.html">booking</a> is confirmed, rule <a href="booking.html#a2">A2</a> creates one subtask. This work type has no separate request type on the portal.</td></tr>
+<tr><th scope="row">Outcome</th><td>The Technician verifies the start time, checks the optics and drive, sets Equipment Status to Ready and closes the subtask. The booking stays open until the session takes place.</td></tr>
+</tbody></table></div><p class="case" id="example"><strong>Example.</strong> SKYDEMO-102 is a subtask of <a href="booking.html#example">SKYDEMO-101</a>. After <a href="reschedule.html#example">rescheduling request SKYDEMO-103</a> takes effect, the Technician sees the new start time of 20:00 UTC on 25 June. The Technician confirms readiness at 19:20, so the 19:30 reminder is unnecessary.</p>
+<section id="roles">
+<h2>People and Roles</h2>
+<div class="scroll roles" tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">Department</th><th scope="col">Group or eligibility</th><th scope="col">People and positions</th><th scope="col">Responsibilities</th></tr></thead><tbody>
+<tr id="role-c"><th scope="row">C · Coordinator</th><td>Visitor Services</td><td>Session Coordinators</td><td>Nazar Klen, Yaryna Hai · Coordinators</td><td>Assigns a Technician, tracks progress and discusses any delays with the visitor.</td></tr>
+<tr id="role-t"><th scope="row">T · Technician</th><td>Technical Services</td><td>Technicians on Duty</td><td>Marta Svitanok, Ostap Buk · Technicians</td><td>Verifies the time, checks the equipment, records the result and reports any faults.</td></tr>
+<tr id="role-s"><th scope="row">S · Senior Technician</th><td>Technical Services</td><td>Senior Technicians</td><td>Marko Veres · Senior Technician</td><td>Handles escalations, reassigns work and decides when setup can resume.</td></tr>
+<tr id="role-a"><th scope="row">A · Automation</th><td>Project Administration</td><td>Jira Automation rule actor</td><td>Service role</td><td>Creates the subtask, updates the time and records alerts. Leaves the inspection result unchanged.</td></tr>
+</tbody></table></div><p class="hint">The Roles column in the transitions table uses these codes. See <a href="common-standards.html#access">shared permissions and access restrictions</a>.</p>
+</section>
+<section id="fields">
+<h2>Custom Fields</h2>
+<p>Select a <strong>Yes</strong> entry to jump to the field on its Create, Edit or View screen. A blank cell means the field is absent from that screen. Equipment Setup has no portal form.</p><div class="scroll fields" tabindex="0" role="region" aria-label="Custom fields"><table><thead><tr><th scope="col">Field name</th><th scope="col">Description</th><th scope="col">Field type</th><th scope="col">Values</th><th scope="col"><a href="#screen-create">Create</a></th><th scope="col"><a href="#screen-edit">Edit</a></th><th scope="col"><a href="#screen-view">View</a></th><th scope="col">Notes and logic</th></tr></thead><tbody>
+<tr id="field-session-start"><th scope="row">Session Start</th><td>Copy of the start time from the booking.</td><td>Date and time</td><td>Date and time in UTC</td><td><a href="#row-screen-create-session-start" title="Session Start on the Create screen" aria-label="Session Start on the Create screen">Yes</a></td><td><a href="#row-screen-edit-session-start" title="Session Start on the Edit screen" aria-label="Session Start on the Edit screen">Yes</a></td><td><a href="#row-screen-view-session-start" title="Session Start on the View screen" aria-label="Session Start on the View screen">Yes</a></td><td>Set initially by <a href="booking.html#a2">A2</a>. Rule <a href="reschedule.html#m1">M1</a> can update the time only before setup begins.</td></tr>
+<tr id="field-equipment-status"><th scope="row">Equipment Status</th><td>Result of the equipment check.</td><td>Single select</td><td>Not Checked, Ready, Needs Review</td><td><a href="#row-screen-create-equipment-status" title="Equipment Status on the Create screen" aria-label="Equipment Status on the Create screen">Yes</a></td><td><a href="#row-screen-edit-equipment-status" title="Equipment Status on the Edit screen" aria-label="Equipment Status on the Edit screen">Yes</a></td><td><a href="#row-screen-view-equipment-status" title="Equipment Status on the View screen" aria-label="Equipment Status on the View screen">Yes</a></td><td>Defaults to Not Checked. The Technician can complete the subtask only when this field is set to Ready.</td></tr>
+<tr id="field-hold-reason"><th scope="row">Hold Reason</th><td>What is blocking setup.</td><td>Single select</td><td>Schedule, Optics, Drive, Other</td><td></td><td><a href="#row-screen-edit-hold-reason" title="Hold Reason on the Edit screen" aria-label="Hold Reason on the Edit screen">Yes</a></td><td><a href="#row-screen-view-hold-reason" title="Hold Reason on the View screen" aria-label="Hold Reason on the View screen">Yes</a></td><td>Required for escalation. Selecting Other also requires a comment.</td></tr>
+<tr id="field-last-alerted-session-start"><th scope="row">Last Alerted Session Start</th><td>Start time of the session that triggered the last alert.</td><td>Date and time</td><td>Session Start or blank</td><td></td><td><a href="#row-screen-edit-last-alerted-session-start" title="Last Alerted Session Start on the Edit screen" aria-label="Last Alerted Session Start on the Edit screen">Yes</a></td><td><a href="#row-screen-view-last-alerted-session-start" title="Last Alerted Session Start on the View screen" aria-label="Last Alerted Session Start on the View screen">Yes</a></td><td>Rule <a href="preparation.html#p1">P1</a> uses this value to avoid sending duplicate alerts for the same start time.</td></tr>
+</tbody></table></div><p>The Technician’s comments stay internal. Only the Coordinator communicates with the visitor through the parent booking.</p>
+</section>
+<section id="workflow">
+<h2>Workflow · Equipment Check</h2>
+<h3 id="statuses">Statuses</h3><div class="scroll " tabindex="0"><table><thead><tr><th scope="col">Jira status</th><th scope="col">Category</th><th scope="col">Portal status</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row"><span class="state">To Do</span></th><td>To Do</td><td>Hidden</td><td>The Coordinator assigns a Technician after booking confirmation.</td></tr>
+<tr><th scope="row"><span class="state">In Progress</span></th><td>In Progress</td><td>Hidden</td><td>The Technician checks the equipment.</td></tr>
+<tr><th scope="row"><span class="state">Needs Assistance</span></th><td>In Progress</td><td>Hidden</td><td>The Senior Technician resolves the problem.</td></tr>
+<tr><th scope="row"><span class="state">Ready</span></th><td>Done</td><td>Hidden</td><td>The Technician tells the Coordinator the telescope is ready. Resolution is set to Done.</td></tr>
+</tbody></table></div><h3 id="transitions">Transitions</h3><p>Each row represents one transition from the source status to the target status. A blank From cell marks creation. A blank Screen cell means there is no transition dialog. Follow a screen name to see its fields or a CS reference to read the action in <a href="common-standards.html#transitions">Common Standards</a>.</p><div class="scroll wf" tabindex="0" role="region" aria-label="Workflow transitions"><table><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Transition</th><th scope="col">Roles</th><th scope="col">Conditions and checks</th><th scope="col">Screen</th><th scope="col">Actions after transition</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1"></th><td><span class="state">To Do</span></td><td>Create</td><td><a title="Automation" href="#role-a">A</a></td><td>The booking has status Confirmed and no other subtask of this type.</td><td></td><td><a href="booking.html#a2">A2</a> copies the start time and sets the parent booking.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3"><span class="state">To Do</span></th><td><span class="state">To Do</span></td><td>Assign</td><td><a title="Coordinator" href="#role-c">C</a>, <a title="Senior Technician" href="#role-s">S</a></td><td>A Technician on duty is available.</td><td><a href="common-standards.html#assign">Change Assignee</a></td><td><a href="common-standards.html#cs06">CS-06</a></td></tr>
+<tr><td><span class="state">In Progress</span></td><td>Start</td><td><a title="Technician" href="#role-t">T</a></td><td>The assigned Technician has verified the date and time against the booking.</td><td></td><td>Begin the check. Standard rescheduling is no longer available.</td></tr>
+<tr><td><span class="state">Needs Assistance</span></td><td>Report Problem</td><td><a title="Coordinator" href="#role-c">C</a>, <a title="Technician" href="#role-t">T</a></td><td>The dates differ or the equipment has a fault.</td><td><a href="#screen-issue">Report Fault</a></td><td>Notify the Senior Technician.</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3"><span class="state">In Progress</span></th><td><span class="state">Ready</span></td><td>Complete</td><td><a title="Technician" href="#role-t">T</a></td><td>Equipment Status is Ready. The Technician has checked the optics, drive and start time.</td><td><a href="#screen-ready">Confirm Readiness</a></td><td><a href="common-standards.html#cs05">CS-05</a> · The booking stays open.</td></tr>
+<tr><td><span class="state">Needs Assistance</span></td><td>Pause Check</td><td><a title="Technician" href="#role-t">T</a></td><td>The equipment failed the check.</td><td><a href="#screen-issue">Report Fault</a></td><td>Escalate to the Senior Technician and Coordinator.</td></tr>
+<tr><td><span class="state">In Progress</span></td><td>Reassign</td><td><a title="Senior Technician" href="#role-s">S</a></td><td>A replacement Technician is needed.</td><td><a href="common-standards.html#assign">Change Assignee</a></td><td><a href="common-standards.html#cs06">CS-06</a></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2"><span class="state">Needs Assistance</span></th><td><span class="state">In Progress</span></td><td>Resume Check</td><td><a title="Senior Technician" href="#role-s">S</a></td><td>The problem is resolved and the dates match.</td><td><a href="#screen-inspect">Equipment Check</a></td><td>Repeat the full check.</td></tr>
+<tr><td><span class="state">Needs Assistance</span></td><td>Reassign</td><td><a title="Senior Technician" href="#role-s">S</a></td><td>The task requires a different specialty.</td><td><a href="common-standards.html#assign">Change Assignee</a></td><td><a href="common-standards.html#cs06">CS-06</a></td></tr>
+</tbody></table></div><p class="hint">The named role checks the conditions before moving the work item. Automation rules run separately. See <a href="#automation">Automation</a> for triggers and recovery steps.</p>
+</section>
+<section id="screens">
+<h2>Screens</h2>
+<p>The <strong>Equipment Setup Screen Scheme</strong> assigns a different screen to each operation. Each table lists the tabs on one screen. Field order starts at 1 on each tab. A conditional field is required only when the condition in the Behavior column applies.</p>
+<nav class="screen-links" aria-label="Screen shortcuts"><a href="#screen-create">Create</a><a href="#screen-edit">Edit</a><a href="#screen-view">View</a><a href="#transition-screens">Transition screens</a></nav><div class="screen-entry operation" data-screen="screen-create">
+<h3 id="screen-create">Equipment Setup Create Screen</h3>
+<p class="hint">Rule <a href="booking.html#a2">A2</a> creates the internal subtask when the booking is confirmed. There is no customer request form.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="screen-create"><table aria-labelledby="screen-create">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-screen-create-summary"><th scope="rowgroup" rowspan="2">Task</th><td class="num">1</td><th scope="row" class="field">Summary</th><td>Required</td><td>Prepare the telescope</td><td>Set by the automation rule.</td></tr>
+<tr id="row-screen-create-parent"><td class="num">2</td><th scope="row" class="field">Parent</th><td>Required</td><td>Triggering booking</td><td>Link to the confirmed Telescope Booking work item.</td></tr>
+</tbody>
+<tbody>
+<tr id="row-screen-create-session-start"><th scope="rowgroup" rowspan="2">Setup Details</th><td class="num">1</td><th scope="row" class="field"><a href="#field-session-start">Session Start</a></th><td>Required</td><td>Parent value</td><td>Copy the confirmed start time in UTC.</td></tr>
+<tr id="row-screen-create-equipment-status"><td class="num">2</td><th scope="row" class="field"><a href="#field-equipment-status">Equipment Status</a></th><td>Required</td><td>Not Checked</td><td>The technician records the inspection result later.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry operation" data-screen="screen-edit">
+<h3 id="screen-edit">Equipment Setup Edit Screen</h3>
+<p class="hint">The technician records progress. Automation maintains the start time and alert marker.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="screen-edit"><table aria-labelledby="screen-edit">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Initial value</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-screen-edit-summary"><th scope="rowgroup" rowspan="2">Task</th><td class="num">1</td><th scope="row" class="field">Summary</th><td>Required</td><td>Current value</td><td>Keep the task identifiable in the technician queue.</td></tr>
+<tr id="row-screen-edit-assignee"><td class="num">2</td><th scope="row" class="field">Assignee</th><td>Conditional</td><td>Current value</td><td>The coordinator assigns an available technician before work begins.</td></tr>
+</tbody>
+<tbody>
+<tr id="row-screen-edit-session-start"><th scope="rowgroup" rowspan="3">Setup Details</th><td class="num">1</td><th scope="row" class="field"><a href="#field-session-start">Session Start</a></th><td>Required</td><td>Current value</td><td><a href="reschedule.html#m1">M1</a> updates this time only while the task is in To Do.</td></tr>
+<tr id="row-screen-edit-equipment-status"><td class="num">2</td><th scope="row" class="field"><a href="#field-equipment-status">Equipment Status</a></th><td>Required</td><td>Current value</td><td>Choose Not Checked, Ready or Needs Review.</td></tr>
+<tr id="row-screen-edit-hold-reason"><td class="num">3</td><th scope="row" class="field"><a href="#field-hold-reason">Hold Reason</a></th><td>Conditional</td><td>Current value</td><td>Select a reason when escalating a fault or a scheduling conflict.</td></tr>
+</tbody>
+<tbody>
+<tr id="row-screen-edit-last-alerted-session-start"><th scope="rowgroup" rowspan="1">Alerts</th><td class="num">1</td><th scope="row" class="field"><a href="#field-last-alerted-session-start">Last Alerted Session Start</a></th><td>Optional</td><td>Current value</td><td>Maintained by <a href="preparation.html#p1">P1</a>. Leave blank until the first alert.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry operation" data-screen="screen-view">
+<h3 id="screen-view">Equipment Setup View Screen</h3>
+<p class="hint">SKYDEMO-102 shows the confirmed time after rescheduling. The technician completed setup before the alert threshold.</p>
+<div class="scroll tabsOnScreen view" tabindex="0" role="region" aria-labelledby="screen-view"><table aria-labelledby="screen-view">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Example value</th><th scope="col">What the agent sees</th></tr></thead>
+<tbody>
+<tr id="row-screen-view-summary"><th scope="rowgroup" rowspan="2">Task</th><td class="num">1</td><th scope="row" class="field">Summary</th><td>Prepare the telescope</td><td>The task created by the booking rule.</td></tr>
+<tr id="row-screen-view-assignee"><td class="num">2</td><th scope="row" class="field">Assignee</th><td>Marta Svitanok</td><td>The technician responsible for the check.</td></tr>
+</tbody>
+<tbody>
+<tr id="row-screen-view-session-start"><th scope="rowgroup" rowspan="3">Setup Details</th><td class="num">1</td><th scope="row" class="field"><a href="#field-session-start">Session Start</a></th><td>25 Jun 2026, 20:00 UTC</td><td>Copied from the booking and reconciled after rescheduling.</td></tr>
+<tr id="row-screen-view-equipment-status"><td class="num">2</td><th scope="row" class="field"><a href="#field-equipment-status">Equipment Status</a></th><td>Ready</td><td>The technician completed the inspection at 19:20 UTC.</td></tr>
+<tr id="row-screen-view-hold-reason"><td class="num">3</td><th scope="row" class="field"><a href="#field-hold-reason">Hold Reason</a></th><td>Blank</td><td>No unresolved fault or scheduling conflict.</td></tr>
+</tbody>
+<tbody>
+<tr id="row-screen-view-last-alerted-session-start"><th scope="rowgroup" rowspan="1">Alerts</th><td class="num">1</td><th scope="row" class="field"><a href="#field-last-alerted-session-start">Last Alerted Session Start</a></th><td>Blank</td><td>No alert was needed for this session.</td></tr>
+</tbody>
+</table></div></div><h3 class="subheading" id="transition-screens">Transition Screens</h3><p><a href="common-standards.html#screens">Common Standards</a> lists shared screens. A blank Screen cell in the workflow means that the transition opens no separate screen.</p><div class="screen-entry transition" data-screen="screen-issue">
+<h3 id="screen-issue"><span class="type-tag">Transition</span> Report Fault</h3>
+<p class="hint">Used by Report Problem and Pause Check. Escalate to the Senior Technician and Coordinator.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="screen-issue"><table aria-labelledby="screen-issue">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-screen-issue-equipment-status"><th scope="rowgroup" rowspan="2">Inspection</th><td class="num">1</td><th scope="row" class="field"><a href="#field-equipment-status">Equipment Status</a></th><td>Required</td><td>Current value</td><td>Select Needs Review when equipment fails a check.</td></tr>
+<tr id="row-screen-issue-hold-reason"><td class="num">2</td><th scope="row" class="field"><a href="#field-hold-reason">Hold Reason</a></th><td>Required</td><td>Blank</td><td>Choose Schedule, Optics, Drive or Other.</td></tr>
+</tbody>
+<tbody>
+<tr id="row-screen-issue-comment"><th scope="rowgroup" rowspan="1">Escalation</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Record the symptom, time risk and help needed in an internal note.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry transition" data-screen="screen-inspect">
+<h3 id="screen-inspect"><span class="type-tag">Transition</span> Equipment Check</h3>
+<p class="hint">Used by Resume Check. The Senior Technician confirms that the fault or time mismatch has been resolved.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="screen-inspect"><table aria-labelledby="screen-inspect">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-screen-inspect-assignee"><th scope="rowgroup" rowspan="2">Restart</th><td class="num">1</td><th scope="row" class="field">Assignee</th><td>Required</td><td>Current value</td><td>Confirm which technician will repeat the inspection.</td></tr>
+<tr id="row-screen-inspect-comment"><td class="num">2</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Explain what was fixed and what must be checked again.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry transition" data-screen="screen-ready">
+<h3 id="screen-ready"><span class="type-tag">Transition</span> Confirm Readiness</h3>
+<p class="hint">Used by Complete. This screen replaces the shared Work Summary screen for the internal subtask.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="screen-ready"><table aria-labelledby="screen-ready">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-screen-ready-equipment-status"><th scope="rowgroup" rowspan="2">Inspection</th><td class="num">1</td><th scope="row" class="field"><a href="#field-equipment-status">Equipment Status</a></th><td>Required</td><td>Current value</td><td>Ready is the only result that allows completion.</td></tr>
+<tr id="row-screen-ready-comment"><td class="num">2</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Add an internal note confirming the time, optics and drive checks.</td></tr>
+</tbody>
+</table></div></div>
+</section>
+<section id="automation">
+<h2>Automation</h2>
+<h3 id="p1">P1 · Flag a session at risk of delay</h3><div class="scroll info" tabindex="0"><table><thead><tr><th scope="col">Property</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row">Mechanism</th><td>Jira Automation · Equipment Setup · <a title="Automation" href="#role-a">rule actor</a></td></tr>
+<tr><th scope="row">Owner</th><td>Senior Technician</td></tr>
+<tr><th scope="row">Trigger and scope</th><td>Every 5 minutes, check open Equipment Setup subtasks whose parent bookings have the status Confirmed.</td></tr>
+<tr><th scope="row">Conditions and branches</th><td>If the session starts in 0 to 30 minutes, inclusive, and Last Alerted Session Start is blank or differs from Session Start, verify the start time against the booking. Refer missing or conflicting session times for manual review.</td></tr>
+<tr><th scope="row">Actions and duplicate prevention</th><td>Add an internal note for the Coordinator and Senior Technician, then save Session Start in Last Alerted Session Start. After <a href="reschedule.html#m1">M1</a> reschedules the session, allow one alert for the new start time. Leave the status unchanged.</td></tr>
+<tr><th scope="row">Failure and recovery</th><td>If the rule creates a note but fails to save the start time, check the audit log and restore Last Alerted Session Start before the next run. The Coordinator manually reviews any subtasks that are already overdue.</td></tr>
+<tr><th scope="row">Tests and change record</th><td><a href="preparation.html#t10">T10</a>, <a href="preparation.html#t11">T11</a>, <a href="preparation.html#t12">T12</a> · <a href="preparation.html#demo-27">DEMO-27</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="links">
+<h2>Integrations and Linked Work Items</h2>
+<div class="scroll " tabindex="0"><table><thead><tr><th scope="col">Source → destination</th><th scope="col">When</th><th scope="col">Field mapping</th><th scope="col">Exceptions and checks</th></tr></thead><tbody>
+<tr><th scope="row"><a href="booking.html">Telescope Booking</a> → Equipment Setup</th><td>Creation by <a href="booking.html#a2">A2</a></td><td>Set the parent booking and copy Session Start.</td><td>If the event repeats, check the existing subtask to avoid creating a duplicate.</td></tr>
+<tr><th scope="row"><a href="reschedule.html">Session Rescheduling</a> → Equipment Setup</th><td>Update by <a href="reschedule.html#m1">M1</a></td><td>Copy the new time from the approved rescheduling request.</td><td>Update only in To Do. Verify the readiness deadline after the change.</td></tr>
+<tr><th scope="row">Equipment Setup → <a href="booking.html">Telescope Booking</a></th><td>When the check is complete</td><td>The Coordinator reviews the subtask status and inspection result.</td><td>The Coordinator decides separately whether to close the booking after the session.</td></tr>
+</tbody></table></div>
+</section>
+<section id="service">
+<h2>Queues, SLAs and Notifications</h2>
+<div class="scroll info" tabindex="0"><table><thead><tr><th scope="col">Property</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><th scope="row">Queue</th><td>The queue sorts open subtasks by Session Start. The Technician reviews overdue items first. If the time is missing, check the parent booking.</td></tr>
+<tr><th scope="row">Readiness deadline</th><td>The internal target is to have the equipment ready 30 minutes before the confirmed start time. The portal’s business hours calendar does not apply. Recalculate the deadline whenever the session is rescheduled.</td></tr>
+<tr><th scope="row">Notifications</th><td>The Technician reports any fault immediately. <a href="preparation.html#p1">P1</a> reminds the Coordinator and Senior Technician that the subtask is still open. Technical notes stay internal.</td></tr>
+<tr><th scope="row">Exception handling</th><td>If the dates differ, pause setup and compare the history of both work items with the calendar. Resume the check once the current start time is confirmed.</td></tr>
+</tbody></table></div>
+</section>
+<section id="tests">
+<h2>Test Scenarios</h2>
+<p class="hint">These scenarios describe expected behavior in a fictional project. They have not been tested in Jira Cloud.</p><div class="scroll tests" tabindex="0"><table><thead><tr><th scope="col">Code</th><th scope="col">Preconditions</th><th scope="col">Steps</th><th scope="col">Expected result</th><th scope="col">Reviewer and evidence</th></tr></thead><tbody>
+<tr id="t10"><th scope="row">T10</th><td>The booking is confirmed and the equipment is working.</td><td>The Technician verifies the date, starts the subtask and confirms readiness one hour before the session.</td><td>There is one completed subtask. <a href="preparation.html#p1">P1</a> sends no alert. The booking stays open.</td><td>Technician · Work item history and audit log</td></tr>
+<tr id="t11"><th scope="row">T11</th><td>The session starts in exactly 30 minutes and the equipment is not ready.</td><td>Run <a href="preparation.html#p1">P1</a> twice, 5 minutes apart.</td><td>The subtask contains one internal note. Last Alerted Session Start matches Session Start. The visitor cannot see the note.</td><td>Coordinator · Subtask and portal</td></tr>
+<tr id="t12"><th scope="row">T12</th><td>The session was rescheduled before setup began. An alert already exists for the original time.</td><td>Verify the update made by <a href="reschedule.html#m1">M1</a> and repeat the check 30 minutes before the new start time.</td><td>The deadline follows the new start time. The rule sends exactly one alert for that time.</td><td>Technician · History of both start times and audit log</td></tr>
+<tr id="t13"><th scope="row">T13</th><td>The Technician finds a drive fault.</td><td>Pause the check, escalate to the Senior Technician, resolve the fault and repeat the check.</td><td>The subtask stays in Needs Assistance until the check resumes. Resolution is set only after a successful check.</td><td>Senior Technician · Transition history</td></tr>
+</tbody></table></div>
+</section>
+<section id="changes">
+<h2>Process Change History</h2>
+<p>This static example includes work items with the Equipment component or the instrument-preparation label. To create a <a href="common-standards.html#changes">dynamic list in Confluence Cloud</a>, use the following JQL.</p><code class="query">project = DEMO AND (component = "Equipment" OR labels = "instrument-preparation") ORDER BY updated DESC</code><div class="scroll history" tabindex="0"><table><thead><tr><th scope="col">Work item</th><th scope="col">Date and version</th><th scope="col">Change and purpose</th><th scope="col">Status</th><th scope="col">Tests</th><th scope="col">Rollback</th></tr></thead><tbody>
+<tr id="demo-27"><th scope="row">DEMO-27</th><td>22 June 2026<small>Version 1.1</small></td><td>Added <a href="preparation.html#p1">P1</a> and Last Alerted Session Start to flag delays throughout the shift. Previously, the team checked only at the start of the shift.</td><td><span class="state">Done</span></td><td><a href="preparation.html#t10">T10</a>, <a href="preparation.html#t11">T11</a>, <a href="preparation.html#t12">T12</a></td><td>Pause <a href="preparation.html#p1">P1</a>. Assign a Coordinator to check the queue manually every 5 minutes.</td></tr>
+<tr id="demo-25"><th scope="row">DEMO-25</th><td>19 June 2026<small>Related process · 1.1</small></td><td>Updated <a href="reschedule.html#m1">M1</a> to compare both start times and recover from partial failures.</td><td><span class="state">Done</span></td><td><a href="reschedule.html#t7">T7</a>, <a href="reschedule.html#t9">T9</a></td><td>Pause <a href="reschedule.html#m1">M1</a>. Reconcile pending changes manually.</td></tr>
+<tr id="demo-18"><th scope="row">DEMO-18</th><td>12 June 2026<small>Related process · 1.3</small></td><td>Automated subtask creation with <a href="booking.html#a2">A2</a> and added a duplicate check.</td><td><span class="state">Done</span></td><td><a href="booking.html#t2">T2</a>, <a href="booking.html#t4">T4</a>, <a href="booking.html#t5">T5</a></td><td>Pause <a href="booking.html#a2">A2</a> and review subtasks manually.</td></tr>
+</tbody></table></div>
+</section>
+<footer><a href="index.html">← Open Observatory</a><a href="#top">Back to top ↑</a></footer>
+</main></div>
+</body></html>

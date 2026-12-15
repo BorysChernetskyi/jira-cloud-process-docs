@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Common Standards</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}
+:root{--ink:#172b4d;--muted:#52647e;--accent:#0c5ad6;--line:#d8dfe8;--soft:#f5f7fa;--side:268px;--g:clamp(28px,3.8vw,72px);color-scheme:light}
+body{margin:0;background:#fff;color:#243754;font:15px/1.53 "Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong,b,summary{color:var(--ink)}h1,h2,h3{font-weight:655;letter-spacing:-.025em;line-height:1.24}
+h1{font-size:clamp(29px,2.6vw,39px);margin:8px 0 7px}h2{font-size:23px;margin:34px 0 12px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:23px 0 10px}p{margin:10px 0 13px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:2px solid #347ef1;outline-offset:3px}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:-4px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#f7f8fa;border-right:1px solid #e1e5eb;overflow:auto;padding:23px 15px}
+.brand{font-size:15px;font-weight:650;display:flex;align-items:center;gap:11px;padding:0 7px;line-height:1.35;color:var(--ink)}.brand:hover,.tree a:hover,.toc a:hover{text-decoration:none}
+.logo{display:grid;place-items:center;flex:none;width:36px;height:36px;background:#1f61c7;color:white;border-radius:8px}.logo .ic{width:24px;height:24px}
+.brand small{margin-top:1px;font-weight:400}.cap{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:650;color:#5a6980;margin:29px 9px 10px}
+.tree a,.toc a{display:flex;align-items:center;gap:9px;min-height:36px;line-height:1.4;padding:8px 9px;color:#3c4d68;font-size:13.6px;border-radius:5px}
+.tree a:hover,.toc a:hover{background:#e8ecf1}.tree a[aria-current]{background:#e0edff;color:#064fbf;font-weight:620}.tree a[aria-current] .ic{color:#0c5ad6}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.tree summary{display:flex;align-items:center}.tree summary:before{content:'›';font:22px/1 Arial;display:block;width:19px;text-align:center;color:#455776}
+.tree details[open] summary:before{transform:rotate(90deg)}.tree summary a{flex:1;font-weight:600}
+.children{border-left:1px solid #cbd4df;margin:2px 0 9px 18px;padding-left:9px}.children a{margin:3px 0}.children .ic{width:16px}
+.toc{border-top:1px solid var(--line);margin-top:21px;padding-top:1px}.toc .cap{margin-top:17px}
+.toc a{min-height:30px;font-size:13.3px;padding:6px 9px}.toc span{color:#70829e;width:18px;font-size:12px}
+.wrap{margin-left:var(--side)}main{max-width:1450px;padding:26px var(--g) 45px;margin:auto}.home{max-width:1170px}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13.5px;border-bottom:1px solid #e8ebf0;padding-bottom:19px;margin-bottom:26px}
+.crumb .ic{width:14px;height:14px}.crumb .mode{margin-left:auto;color:#5f6e86;font-size:12.5px}
+.sub{font-size:13.5px;color:var(--muted);margin:0 0 22px}.lead{font-size:16px;max-width:940px;line-height:1.62}.home .lead{max-width:790px}
+.scroll{overflow:auto;margin:13px 0 19px;border:1px solid #cfd7e2;border-radius:5px}
+table{width:100%;border-spacing:0;border-collapse:separate;text-align:left;font-size:14px;line-height:1.47}
+th,td{font-weight:400;padding:10px 12px;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:break-word}
+thead th{background:#f0f3f7;font-size:13px;color:#344665;font-weight:640}
+table tr>*:last-child{border-right:none}table tbody:last-child tr:last-child>*{border-bottom:none}
+tbody th{font-weight:600;color:var(--ink)}tbody tr:hover>td,tbody tr:hover>th[scope=row]{background:#f8fbff}
+tbody tr:target>*{background:#fff5cb!important}small,.hint{display:block;color:var(--muted);font-size:12.8px;font-weight:400;line-height:1.5}small{margin-top:3px}
+.info th{width:23%}.info tr td{width:77%}.info tbody th{background:#f6f8fb}
+.catalog th:first-child{width:29%}.catalog th:nth-child(3){width:21%}.catalog td,.catalog tbody th{padding:14px 15px}.catalog tbody th a{display:flex;gap:9px;align-items:baseline;font-size:15px}
+.catalog tbody .ic{align-self:flex-start;margin-top:3px}
+.home h2{border:0;padding:0;font-size:21px;margin:27px 0 11px}.home .info thead{display:none}.home .info tbody th{width:24%}.home .info tbody td{width:auto}
+.state{display:inline;padding:2px 4px;background:#e8eef9;color:#214e97;font-size:12.5px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.65}
+.wf table,.fields table{table-layout:fixed;font-size:13.3px;min-width:880px}.wf th,.wf td,.fields th,.fields td{padding:10px}
+.wf thead th:nth-child(1){width:13%}.wf thead th:nth-child(2){width:13%}.wf thead th:nth-child(3){width:13.5%}.wf thead th:nth-child(4){width:8%}.wf thead th:nth-child(5){width:21%}.wf thead th:nth-child(6){width:12.5%}.wf thead th:nth-child(7){width:19%}
+.wf th[scope=rowgroup]{background:#f6f8fc;vertical-align:middle;border-bottom:1px solid #acbcd1}.wf tbody:last-child th[scope=rowgroup]{border-bottom:none}
+.wf tbody:not(:last-child) tr:last-child td{border-bottom:1px solid #acbcd1}.wf td:nth-last-child(5){font-weight:600;color:#1b355e}
+.fields th:nth-child(1){width:15%}.fields th:nth-child(2){width:17%}.fields th:nth-child(3){width:12%}.fields th:nth-child(4){width:15%}.fields th:nth-child(5),.fields th:nth-child(6),.fields th:nth-child(7){width:6.5%}
+.fields tr>*:nth-child(n+5):nth-child(-n+7){text-align:center;padding-left:3px;padding-right:3px}
+.fields td:nth-child(n+5):nth-child(-n+7){font-weight:600;color:#215598}.roles th:first-child{width:16%}.roles th:nth-child(2){width:19%}.roles th:nth-child(3){width:21%}.roles th:nth-child(4){width:17%}
+code{font:13px/1.6 Consolas,monospace;color:#2d4669;background:#f1f3f7;padding:2px 4px;overflow-wrap:anywhere}
+.query{display:block;padding:11px 15px;border-radius:4px;border-left:3px solid #5b86ce;white-space:pre-wrap}
+section[id]:target>h2,h3:target{color:#064fbf}section[id],tr[id],h3[id]{scroll-margin-top:12px}
+footer{display:flex;gap:12px;justify-content:space-between;margin-top:29px;font-size:13.5px;padding-top:17px;border-top:1px solid var(--line)}
+.case{background:#f1f6fe;border-left:3px solid #4f87dd;padding:12px 15px;margin:15px 0;font-size:14px}
+@media(max-width:1210px){:root{--g:23px;--side:248px}aside{padding:18px 10px}.tree a{font-size:13px}.wf th,.wf td,.fields th,.fields td{padding:8px}.wf table,.fields table{font-size:13px}th,td{padding:9px 10px}}
+@media(max-width:1140px) and (min-width:951px){:root{--side:227px;--g:18px}.wf table,.fields table{min-width:820px}.children{padding-left:6px;margin-left:10px}.tree a{gap:6px}}
+@media(max-width:950px){:root{--side:0px;--g:22px}aside{position:static;width:auto;display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}.tree{display:flex;align-items:center;flex:1;justify-content:space-between;gap:10px}.tree .cap,.toc,.brand span:not(.logo){display:none}.tree details[open]{flex:1}.tree details[open] .children{display:flex;flex-wrap:wrap;margin:0 0 0 17px;border:0;padding:0}.children a{margin:0;padding:5px 8px;font-size:12px}.tree summary a{flex:0 1 auto}.crumb .mode{display:none}.crumb{margin-bottom:16px;padding-bottom:13px}main{padding-top:17px}.wf table,.fields table{min-width:860px}.scroll table{min-width:680px}.scroll.wf table,.scroll.fields table{min-width:870px}.scroll.info table,.scroll.catalog table{min-width:0}}
+@media(max-width:640px){:root{--g:16px}aside{align-items:flex-start;padding:12px 10px;gap:0}.brand{margin-top:5px;padding:0 3px}.logo{width:28px;height:28px}.logo .ic{width:18px;height:18px}.tree{display:block}.tree .children a{width:100%;min-height:30px}.tree>a{padding:5px 8px 5px 24px}.tree summary a{padding:6px 8px}.crumb{font-size:12px}.sub{font-size:12.5px}.lead{font-size:15px}h1{font-size:27px}h2{font-size:21px}table{font-size:13px}th,td{padding:8px}.home .info tbody th,.info th{width:32%}.info tr td{width:68%}.catalog table,.catalog tbody,.catalog tr,.catalog tbody th,.catalog td{display:block;width:100%!important}.catalog thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}.catalog tr>*{border:0;padding:4px 12px!important}.catalog tr{padding:8px 0;border-bottom:1px solid var(--line)}.catalog tr:last-child{border:0}.catalog td:before{content:attr(data-head);font-weight:600;display:block;color:var(--muted);font-size:12px}.catalog td:nth-child(2):before{content:''}footer{flex-wrap:wrap}}
+@media print{@page{size:A4 landscape;margin:12mm}aside,.crumb,footer{display:none}.wrap,main{margin:0!important;padding:0!important;max-width:none!important}.scroll{border-radius:0;overflow:visible}.scroll table{min-width:0!important;width:100%}.scroll table th,.scroll table td,.state,small{font-size:9pt;padding:5px}h1,h2,h3,thead{break-after:avoid}tr,.wf tbody{break-inside:avoid}a{color:#164887}*{print-color-adjust:exact}}
+
+.brand small{font-size:11.5px}
+.toc a{padding:5px 9px}
+.toc .quick{display:flex;gap:12px;padding:1px 5px 7px 36px}
+.toc .quick a{padding:0;min-height:20px;font-size:12.5px;color:#0c5ad6}
+.toc .quick a:hover{text-decoration:underline;background:transparent}
+.tabsOnScreen{margin:12px 0 25px}
+.tabsOnScreen table{width:100%;table-layout:fixed;min-width:685px}
+.tabsOnScreen th,.tabsOnScreen td{padding:10px 12px}
+.tabsOnScreen thead tr>*:first-child{width:16%}
+.tabsOnScreen thead tr>*:nth-child(2){width:6%}
+.tabsOnScreen thead tr>*:nth-child(3){width:20%}
+.tabsOnScreen thead tr>*:nth-child(4){width:14%}
+.tabsOnScreen thead tr>*:nth-child(5){width:16%}
+.tabsOnScreen.view thead tr>*:nth-child(4){width:22%}
+.tabsOnScreen.view thead tr>*:nth-child(5){width:36%}
+.tabsOnScreen th[scope="rowgroup"]{vertical-align:middle;background:#f1f5fc;color:#204d8e}
+.tabsOnScreen tbody+tbody tr:first-child>*{border-top:1px solid #afbed5}
+.tabsOnScreen .num{text-align:center;color:#5e728e;font-size:13px;font-variant-numeric:tabular-nums}
+.tabsOnScreen .field{font-weight:600}
+.tabsOnScreen .field a{color:#1a4c99}
+.tabsOnScreen .empty{color:var(--muted)}
+
+.screen-entry{margin:26px 0}
+.screen-entry>h3{margin:0 0 5px;line-height:1.35;scroll-margin-top:14px}
+.screen-entry>.hint{font-size:13.5px;margin:6px 0 9px}
+.screen-links,.overview-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;margin:12px 0 20px}
+.screen-links a{text-decoration:underline;text-underline-offset:3px}
+.topline{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.type-tag{display:inline-block;background:#e8effc;color:#194e99;padding:2px 7px;font-size:12px;line-height:1.48;border-radius:4px;letter-spacing:0;font-weight:600}
+.transition .type-tag{background:#f0ecfc;color:#59428e}
+.formpage .type-tag{background:#e2f5ee;color:#14614f}
+#screens h3.subheading{margin-top:32px;font-size:20px;letter-spacing:-.02em}
+#screens .screen-entry+.screen-entry,#screens .subheading+.screen-entry{margin-top:28px}
+.fields td:nth-child(n+5):nth-child(-n+7) a{display:block;text-align:center}
+.wf th[scope=rowgroup]{overflow-wrap:normal}
+.wf table,.fields table{overflow-wrap:anywhere}
+.history table,.tests table{min-width:720px}
+.wf table th,.wf table td,.fields th,.fields td{word-break:normal}
+.wf table thead th:nth-child(4){width:8%}.wf table thead th:nth-child(6){width:13%}
+.wf table thead th:nth-child(3){width:13%}
+.roles table th:first-child{width:15%}
+@media(min-width:1450px){.wf table,.fields table{font-size:14px}.tabsOnScreen td,.tabsOnScreen th{padding:11px 14px}}
+@media(max-width:1210px){.tabsOnScreen th,.tabsOnScreen td{padding:8px 9px}}
+@media(max-width:950px){.tabsOnScreen table{min-width:700px}.crumb .mode{display:none}.brand small{font-size:11px}}
+@media(max-width:640px){.scroll.tabsOnScreen th[scope=rowgroup]{position:sticky;left:0;z-index:1}.tabsOnScreen table{min-width:705px}.tabsOnScreen thead th:first-child{position:sticky;left:0;z-index:2}}
+@media print{.screen-entry h3{break-after:avoid}.tabsOnScreen,.tabsOnScreen tbody{break-inside:avoid}.tabsOnScreen{overflow:visible}.tabsOnScreen table{min-width:0!important}.screen-links,.toc{display:none}}
+</style></head>
+<body id="top">
+<aside>
+<a class="brand" href="index.html"><span class="logo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 10 13-7 3 6-13 6zM3 14l-2 1m11-2v3m-5 6 5-7 5 7M16 4l3 6"/></svg></span><span>Project Guide<small>Jira Service Management Cloud</small></span></a>
+<nav class="tree" aria-label="Page tree">
+<div class="cap">Pages</div>
+<details open><summary title="Expand or collapse issue types"><a href="index.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>Open Observatory</a></summary>
+<div class="children"><a href="booking.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8m-8 4h6"/></svg>Telescope Booking</a>
+<a href="reschedule.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8m-8 4h6"/></svg>Session Rescheduling</a>
+<a href="preparation.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8m-8 4h6"/></svg>Equipment Setup</a></div>
+</details>
+<a href="common-standards.html" aria-current="page"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Common Standards</a>
+</nav>
+<nav class="toc" aria-label="Page contents"><div class="cap">On this page</div><a href="#access"><span>01</span>Roles and Access</a><a href="#transitions"><span>02</span>Standard Transitions</a><a href="#screen-schemes"><span>03</span>Screen Schemes</a><a href="#screens"><span>04</span>Shared Screens</a><a href="#sla"><span>05</span>Hours and Notifications</a><a href="#schedule"><span>06</span>Observation Calendar</a><a href="#changes"><span>07</span>Change Register</a></nav>
+</aside>
+<div class="wrap"><main>
+<nav aria-label="Breadcrumbs" class="crumb">Shared Documentation<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>Common Standards<span class="mode">Sample documentation · Fictional data</span></nav>
+<h1>Common Standards</h1>
+<p class="sub">Shared configuration for <a href="index.html">Open Observatory</a> · Version 1.2</p><p class="lead">These rules apply across all three issue types. Each workflow links to the shared action or screen it uses and records any exceptions on its own page.</p>
+<section id="access">
+<h2>Roles and Access</h2>
+<div class="scroll " tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">Responsibilities</th><th scope="col">Access boundaries</th></tr></thead><tbody>
+<tr><th scope="row">Requester</th><td>Submit a request, view its progress and reply on the portal.</td><td>Access is limited to the visitor’s own requests. Internal notes and setup subtasks are hidden.</td></tr>
+<tr><th scope="row">Coordinator and Shift Lead</th><td>Review queues, edit work items, assign staff and run the transitions listed for each process.</td><td>Only the assigned Curator can approve a session that requires approval.</td></tr>
+<tr><th scope="row">Curator</th><td>Review the proposed session and record a decision.</td><td>Decide only on requests assigned for approval.</td></tr>
+<tr><th scope="row">Technical Services</th><td>View the parent booking and perform the checks on its setup subtask.</td><td>A Coordinator handles changes to confirmed times through Session Rescheduling.</td></tr>
+<tr><th scope="row">Automation</th><td>Read work item links, create subtasks, update specific fields and add internal notes.</td><td>Record permission failures in the audit log. Human approval remains with the Curator.</td></tr>
+</tbody></table></div><p>Process owners review changes to requirements. After the project owner approves a change, the Jira administrator updates the relevant schemes, roles and rules. Staff in the same group can cover one another within the limits of their role.</p>
+</section>
+<section id="transitions">
+<h2>Standard Transitions</h2>
+<div class="scroll " tabindex="0"><table><thead><tr><th scope="col">Reference and transition</th><th scope="col">Prerequisite</th><th scope="col">Expected actions</th></tr></thead><tbody>
+<tr id="cs01"><th scope="row">CS-01 · Accept</th><td>The request is in the queue. The Coordinator can assign work.</td><td>Take ownership, send the first public reply and check that all required information is present.</td></tr>
+<tr id="cs02"><th scope="row">CS-02 · Request Details</th><td>The Requester needs to clarify something.</td><td>Keep the current assignee. Use <a href="#ask">Ask Requester</a> to send a public question without disclosing internal notes.</td></tr>
+<tr id="cs03"><th scope="row">CS-03 · Resume Review</th><td>The Requester has replied on the portal.</td><td>The Coordinator reviews the reply and resumes work. A comment alone leaves the status unchanged.</td></tr>
+<tr id="cs04"><th scope="row">CS-04 · Decline</th><td>The Coordinator has a reason to decline the request.</td><td>Explain the reason to the Requester. Set Resolution to Declined. Release only the temporary hold. For a Curator rejection, the Coordinator follows up after the approval decision.</td></tr>
+<tr id="cs05"><th scope="row">CS-05 · Complete</th><td>The assignee has verified the outcome.</td><td>Set Resolution to Done. Reply publicly to a portal request or add an internal note on a setup subtask.</td></tr>
+<tr id="cs06"><th scope="row">CS-06 · Reassign</th><td>The new assignee has access to the work item.</td><td>Change Assignee, record the reason internally and notify the new assignee. Preserve the status and deadline.</td></tr>
+</tbody></table></div><p>Resolution stays empty until the work item reaches a final status. These workflows do not support reopening. Link any follow-up request to its predecessor.</p>
+</section>
+<section id="screen-schemes">
+<h2>Screen Schemes</h2>
+<p>Each issue type in this company-managed project uses its own screen scheme. Each scheme explicitly maps Create, Edit and View to separate screens. Open an operation to see its tabs and fields.</p><div class="scroll " tabindex="0"><table><thead><tr><th scope="col">Screen scheme</th><th scope="col">Create</th><th scope="col">Edit</th><th scope="col">View</th></tr></thead><tbody>
+<tr><th scope="row">Telescope Booking Screen Scheme</th><td><a href="booking.html#screen-create">Create Screen</a></td><td><a href="booking.html#screen-edit">Edit Screen</a></td><td><a href="booking.html#screen-view">View Screen</a></td></tr>
+<tr><th scope="row">Session Rescheduling Screen Scheme</th><td><a href="reschedule.html#screen-create">Create Screen</a></td><td><a href="reschedule.html#screen-edit">Edit Screen</a></td><td><a href="reschedule.html#screen-view">View Screen</a></td></tr>
+<tr><th scope="row">Equipment Setup Screen Scheme</th><td><a href="preparation.html#screen-create">Create Screen</a></td><td><a href="preparation.html#screen-edit">Edit Screen</a></td><td><a href="preparation.html#screen-view">View Screen</a></td></tr>
+</tbody></table></div><p>Each tab groups fields in the order shown. Create lists the initial values for new work. Edit shows who updates each field and which values are maintained by automation. View shows a sample of the stored data. The first tab supplies the main fields. Additional tabs appear in the description area of the Jira Cloud work item. The agent layout also affects placement.</p><p>A request type controls the questions visitors see on the portal. A workflow transition can open a dedicated screen. The project documents those forms and screens separately from the three operation screens.</p><p class="hint">Atlassian Cloud references · <a href="https://support.atlassian.com/jira-cloud-administration/docs/manage-screen-schemes/">Screen schemes</a> · <a href="https://support.atlassian.com/jira-service-management-cloud/docs/add-edit-or-remove-field-tabs-from-an-issue-type/">Field tabs in Jira Service Management</a></p>
+</section>
+<section id="screens">
+<h2>Shared Transition Screens</h2>
+<p>The workflow tables link directly to these reusable transition screens. Each screen lists the fields in display order. A blank Screen cell in a workflow means the transition uses no dedicated screen.</p><div class="screen-entry transition" data-screen="ask">
+<h3 id="ask"><span class="type-tag">Transition</span> Ask Requester</h3>
+<p class="hint">Used by <a href="#cs02">Request Details</a> in Telescope Booking and Session Rescheduling.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="ask"><table aria-labelledby="ask">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-ask-comment"><th scope="rowgroup" rowspan="1">Customer Reply</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Ask a specific question in a public reply. Exclude internal notes.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry transition" data-screen="decline">
+<h3 id="decline"><span class="type-tag">Transition</span> Decline Request</h3>
+<p class="hint">Used by <a href="#cs04">Decline</a> when a coordinator or shift lead declines a request.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="decline"><table aria-labelledby="decline">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-decline-comment"><th scope="rowgroup" rowspan="1">Decision</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Give the requester a clear reason. The workflow sets the resolution to Declined.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry transition" data-screen="finish">
+<h3 id="finish"><span class="type-tag">Transition</span> Work Summary</h3>
+<p class="hint">Used by <a href="#cs05">Complete</a> in Telescope Booking and Session Rescheduling. Equipment Setup has a separate <a href="preparation.html#screen-ready">Confirm Readiness</a> screen.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="finish"><table aria-labelledby="finish">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-finish-comment"><th scope="rowgroup" rowspan="1">Result</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Summarize the result in a public reply. The workflow sets the resolution to Done.</td></tr>
+</tbody>
+</table></div></div><div class="screen-entry transition" data-screen="assign">
+<h3 id="assign"><span class="type-tag">Transition</span> Change Assignee</h3>
+<p class="hint">Used by <a href="#cs06">Reassign</a> across all three workflows and by Assign in Equipment Setup.</p>
+<div class="scroll tabsOnScreen" tabindex="0" role="region" aria-labelledby="assign"><table aria-labelledby="assign">
+<thead><tr><th scope="col">Tab</th><th scope="col">#</th><th scope="col">Field</th><th scope="col">Requirement</th><th scope="col">Default</th><th scope="col">Behavior</th></tr></thead>
+<tbody>
+<tr id="row-assign-assignee"><th scope="rowgroup" rowspan="1">Ownership</th><td class="num">1</td><th scope="row" class="field">Assignee</th><td>Required</td><td>Current value</td><td>Select an eligible member of the team responsible for this work type.</td></tr>
+</tbody>
+<tbody>
+<tr id="row-assign-comment"><th scope="rowgroup" rowspan="1">Handover</th><td class="num">1</td><th scope="row" class="field">Comment</th><td>Required</td><td>Blank</td><td>Give the reason for the handover in an internal note.</td></tr>
+</tbody>
+</table></div></div>
+</section>
+<section id="sla">
+<h2>Service Hours and Notifications</h2>
+<div class="scroll info" tabindex="0"><table><thead><tr><th scope="col">Property</th><th scope="col">Details</th></tr></thead><tbody>
+<tr><th scope="row">Business hours</th><td>Monday to Friday, 09:00 to 17:00 UTC. No holiday exceptions in this example.</td></tr>
+<tr><th scope="row">Time to first response</th><td>Two business hours from creation until the first public agent reply. An automatic acknowledgment does not stop the timer.</td></tr>
+<tr><th scope="row">Example</th><td>For a request submitted on Friday at 16:30 UTC, the first response is due by Monday at 10:30 UTC.</td></tr>
+<tr><th scope="row">Escalation</th><td>If a decision is still pending with 30 business minutes left on the clock, the Coordinator alerts the Shift Lead.</td></tr>
+<tr><th scope="row">Notifications</th><td>The portal shows outcomes and public replies. The team keeps logs, technical details and internal notes private.</td></tr>
+</tbody></table></div>
+</section>
+<section id="schedule">
+<h2>Observation Calendar</h2>
+<div class="scroll info" tabindex="0"><table><thead><tr><th scope="col">Property</th><th scope="col">Details</th></tr></thead><tbody>
+<tr><th scope="row">Source of truth</th><td>One Coordinator per shift manages the Observation Calendar and reconciles it with Jira. Session Start on the booking stores the confirmed time.</td></tr>
+<tr><th scope="row">Availability</th><td>Before confirming a reservation, check the start time in UTC, the full duration and any conflicting sessions. Hold the slot while awaiting approval.</td></tr>
+<tr><th scope="row">Rescheduling</th><td>Hold both slots until the booking and setup subtask show the same new time. Release the original slot only after verification.</td></tr>
+<tr><th scope="row">Calendar outage</th><td>Keep the request in review and inform the Shift Lead. Wait for calendar access before confirming a new reservation.</td></tr>
+</tbody></table></div>
+</section>
+<section id="changes">
+<h2>Change Register</h2>
+<p>Record each change in the fictional DEMO project. Add a component and a label for every process it affects. Document the reason, affected configuration, tests and rollback steps. A single change may appear on several pages.</p><p>Each issue type page ends with a static example of the change list and its JQL query. To display the corresponding results in Confluence Cloud, use a <a href="https://support.atlassian.com/confluence-cloud/docs/insert-the-jira-issues-macro">Jira work item list based on JQL</a>. All keys, dates and statuses in this guide are fictional.</p>
+</section>
+<footer><a href="index.html">← Open Observatory</a><a href="#top">Back to top ↑</a></footer>
+</main></div>
+</body></html>
